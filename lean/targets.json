@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092515-278A-DurrschnabelRelativeDimensionBlocks",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a function $f\\colon\\mathbb{R}\\to\\mathbb{R}$ such that for every $d\\in\\mathbb{R}$ and every finite poset $P$ with connected cover graph, if $\\operatorname{rdim}(B)\\le d$ for every block $B$ of $P$, then $\\operatorname{rdim}(P)\\le f(d)$?",
+          "title": "Dürrschnabel et al., Question 4 on relative dimension and blocks of posets",
+          "value": "Ordinary dimension admits a bound in terms of the dimensions of the blocks. Question 4 asks whether a bound of this kind also exists when the cost is the average number of vertex occurrences in a local realizer."
+        },
+        "zh": {
+          "statement": "是否存在函数 $f\\colon\\mathbb{R}\\to\\mathbb{R}$，使得对任意 $d\\in\\mathbb{R}$ 和任意覆盖图连通的有限偏序集 $P$，若 $P$ 的每个块 $B$ 都满足 $\\operatorname{rdim}(B)\\le d$，则 $\\operatorname{rdim}(P)\\le f(d)$？",
+          "title": "Dürrschnabel 等人的第 4 问：偏序集及其块的相对维数",
+          "value": "块的普通维数能控制整个偏序集的普通维数。本题问，当代价改用局部实现族中顶点的平均出现次数时，是否仍有这样的统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dominik Dürrschnabel",
+          "Jędrzej Hodor",
+          "Piotr Micek",
+          "Gerd Stumme",
+          "William T. Trotter"
+        ],
+        "locator": "§4, Question 4 and the immediately preceding paragraph defining blocks, p. 9 (PDF p. 9).",
+        "path": "README.md",
+        "prior_credit": "Dürrschnabel, Hodor, Micek, Stumme, and Trotter posed Question 4. The cited TrureTuring archive gives two written constructions with block relative dimension below any fixed $d>2$ and arbitrarily large relative dimension of the whole connected poset. It also records a uniform bound of $8$ at $d=2$. Its Lean checks cover ingredients of the constructions.",
+        "revision": "4a15ac98ead10c50a0728a05f980499de5b3c1bd",
+        "sha256": "9a371f5c835cc3b71a05f96f7040dacf79d830c2fe1978011557ab423b8dc649"
+      },
+      "state": "preparing",
+      "target_digest": "a5ad2890cbafb85577bb56e69b0aeb341372f9226b0144ed22548b73c2358b63"
+    }
+  }
 }
