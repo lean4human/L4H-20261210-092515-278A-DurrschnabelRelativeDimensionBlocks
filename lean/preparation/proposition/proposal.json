@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a function $f\\colon\\mathbb{R}\\to\\mathbb{R}$ such that for every $d\\in\\mathbb{R}$ and every finite poset $P$ with connected cover graph",
+      "id": "uniform-function-and-connected-posets",
+      "lean_fragment": "  ∃ f : ℝ → ℝ, ∀ (d : ℝ) (n : ℕ) (P : PartialOrder (Fin n)),\n    letI : PartialOrder (Fin n) := P\n    let allVertices : Finset (Fin n) := Finset.univ\n    RelativeDimensionBlocks.IsConnectedOn allVertices →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The cover graph of $P$ is the undirected graph whose edges are cover relations. A block is the subposet induced by an inclusion-maximal 2-connected vertex set of that graph. Here a 2-connected graph has at least three vertices and is connected both before and after deleting any one vertex.",
+      "id": "ambient-covers-and-maximal-blocks",
+      "lean_fragment": "def RelativeDimensionBlocks.IsCover {α : Type} [PartialOrder α] (x y : α) : Prop :=\n  x < y ∧ ¬ ∃ z : α, x < z ∧ z < y\n\n/-- Paths use covers of the ambient poset and stay in the given vertex set. -/\ndef RelativeDimensionBlocks.IsConnectedOn {α : Type} [PartialOrder α]\n    (vertices : Finset α) : Prop :=\n  vertices.Nonempty ∧\n  ∀ x ∈ vertices, ∀ y ∈ vertices,\n    Relation.ReflTransGen\n      (fun a b : α => a ∈ vertices ∧ b ∈ vertices ∧\n        (RelativeDimensionBlocks.IsCover a b ∨ RelativeDimensionBlocks.IsCover b a)) x y\n\ndef RelativeDimensionBlocks.IsTwoConnected {α : Type} [PartialOrder α] [DecidableEq α]\n    (vertices : Finset α) : Prop :=\n  3 ≤ vertices.card ∧\n    RelativeDimensionBlocks.IsConnectedOn vertices ∧\n    ∀ x ∈ vertices, RelativeDimensionBlocks.IsConnectedOn (vertices.erase x)\n\ndef RelativeDimensionBlocks.IsBlock {α : Type} [PartialOrder α] [DecidableEq α]\n    (vertices : Finset α) : Prop :=\n  RelativeDimensionBlocks.IsTwoConnected vertices ∧\n    ∀ larger : Finset α, vertices ⊆ larger →\n      RelativeDimensionBlocks.IsTwoConnected larger → larger = vertices",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partial linear extension $L$ is a linear extension of the subposet induced by its domain $\\operatorname{dom}(L)$. A local realizer $\\mathcal L$ is a finite set of partial linear extensions. Every pair of vertices, including a repeated vertex, lies together in the domain of some member of $\\mathcal L$, and both orientations of every incomparable pair occur.",
+      "id": "local-realizer",
+      "lean_fragment": "structure RelativeDimensionBlocks.PartialExtension (α : Type) where\n  domain : Finset α\n  rank : {x : α // x ∈ domain} ≃ Fin domain.card\n\n/-- Each pair is covered, and each ordered incomparable pair has a reversal. -/\ndef RelativeDimensionBlocks.IsLocalRealizer {α : Type} [PartialOrder α]\n    (vertices : Finset α) {t : ℕ}\n    (orders : Fin t → RelativeDimensionBlocks.PartialExtension α) : Prop :=\n  (∀ i : Fin t, (orders i).domain ⊆ vertices) ∧\n  (∀ (i : Fin t) (x y : {x : α // x ∈ (orders i).domain}),\n    x.1 ≤ y.1 → (orders i).rank x ≤ (orders i).rank y) ∧\n  (∀ x ∈ vertices, ∀ y ∈ vertices,\n    ∃ i : Fin t, x ∈ (orders i).domain ∧ y ∈ (orders i).domain) ∧\n  (∀ x ∈ vertices, ∀ y ∈ vertices, ¬ x ≤ y → ¬ y ≤ x →\n    ∃ (i : Fin t) (hx : x ∈ (orders i).domain) (hy : y ∈ (orders i).domain),\n      (orders i).rank ⟨y, hy⟩ < (orders i).rank ⟨x, hx⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty poset $Q$, $\\operatorname{rdim}(Q)$ is the minimum of $\\bigl(\\sum_{L\\in\\mathcal L}|\\operatorname{dom}(L)|\\bigr)/|Q|$ over local realizers of $Q$. For the empty poset it is $0$.",
+      "id": "relative-frequency-and-block-bound",
+      "lean_fragment": "def RelativeDimensionBlocks.AtMost {α : Type} [PartialOrder α]\n    (vertices : Finset α) (bound : ℝ) : Prop :=\n  ∃ (t : ℕ) (orders : Fin t → RelativeDimensionBlocks.PartialExtension α),\n    RelativeDimensionBlocks.IsLocalRealizer vertices orders ∧\n    (∑ i : Fin t, ((orders i).domain.card : ℝ)) / (vertices.card : ℝ) ≤ bound",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if $\\operatorname{rdim}(B)\\le d$ for every block $B$ of $P$, then $\\operatorname{rdim}(P)\\le f(d)$?",
+      "id": "implication-and-whole-poset-bound",
+      "lean_fragment": "    (∀ B : Finset (Fin n), RelativeDimensionBlocks.IsBlock B →\n      RelativeDimensionBlocks.AtMost B d) →\n    RelativeDimensionBlocks.AtMost allVertices (f d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a15ac98ead10c50a0728a05f980499de5b3c1bd",
+  "reading": {
+    "en": {
+      "contribution": "Prove the registered positive statement or disprove it with connected finite posets whose block relative dimensions have one fixed bound and whose whole-poset relative dimensions are unbounded.",
+      "credit": "Dominik Dürrschnabel, Jędrzej Hodor, Piotr Micek, Gerd Stumme and William T. Trotter pose Question 4 in arXiv:2609.05166v1. The cited TrureTuring archive gives a written disproof with fixed block bound three and records partial Lean checks.",
+      "motivation": "The ordinary dimension of a connected poset is bounded by the largest ordinary dimension of its blocks plus two. The authors ask whether a uniform bound in terms of the blocks also holds for the average occurrence cost of local realizers.",
+      "statement": "Does there exist a function $f\\colon\\mathbb{R}\\to\\mathbb{R}$ such that for every $d\\in\\mathbb{R}$ and every finite poset $P$ with connected cover graph, if $\\operatorname{rdim}(B)\\le d$ for every block $B$ of $P$, then $\\operatorname{rdim}(P)\\le f(d)$?",
+      "title": "Dürrschnabel et al., Question 4 on relative dimension and blocks of posets"
+    },
+    "zh": {
+      "contribution": "可证明登记的肯定命题，也可构造覆盖图连通的有限偏序集族，使每个成员的所有块具有同一个相对维数上界，而各成员自身的相对维数无界，从而否证该命题。",
+      "credit": "Dominik Dürrschnabel、Jędrzej Hodor、Piotr Micek、Gerd Stumme 和 William T. Trotter 在 arXiv:2609.05166v1 提出第 4 问。所引 TrureTuring 档案给出块上界固定为三的书面否证，并记录了部分 Lean 检查。",
+      "motivation": "覆盖图连通的偏序集，其普通维数可由块的普通维数统一控制。原作者问，以局部实现族中顶点的平均出现次数衡量的相对维数是否也有这样的上界。",
+      "statement": "是否存在函数 $f\\colon\\mathbb{R}\\to\\mathbb{R}$，使得对任意 $d\\in\\mathbb{R}$ 和任意覆盖图连通的有限偏序集 $P$，若 $P$ 的每个块 $B$ 都满足 $\\operatorname{rdim}(B)\\le d$，则 $\\operatorname{rdim}(P)\\le f(d)$？",
+      "title": "Dürrschnabel 等人的第 4 问：偏序集及其块的相对维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092515-278A-DurrschnabelRelativeDimensionBlocks",
+  "review_scope": {
+    "boundary_cases": "The connectedness guard excludes the empty poset, whose relative frequency is zero. Singletons are connected. Additional bridge and singleton blocks under the alternate convention have dimension one, which is handled by max(d, 1).",
+    "correspondence": {
+      "conclusion": "The relative dimension of the whole poset is at most f(d) for one real-valued function f chosen before all posets and bounds.",
+      "correspondence": "Rank bijections express partial linear extensions, joint membership covers every pair and ordered reversals express both incomparable orientations. Enumerating a minimum-cost realizer or deduplicating a witness equates AtMost with the relative dimension bound.",
+      "definitions": "Sections 1.1, 1.3 and 1.4 give the induced order, local realizer and relative frequency. Section 4 defines blocks from maximal two-connected subsets of the ambient cover graph.",
+      "hypotheses": "A finite poset is arbitrary on Fin n. Its cover graph is connected, and every block has relative dimension at most the single real parameter d.",
+      "reviewer": "site-review-ymc0YQmvZFnpmuae2CyzJHLluXI8zIrUBrEcB4GSMPM",
+      "scope": "The target is the positive assertion in Question 4. The other four numbered questions concern different families or dimension parameters. The archive's bound at d equal to two is a separate result.",
+      "source_statement": "Question 4 in Section 4 of arXiv:2609.05166v1 asks for a function bounding the relative dimension of each connected finite poset from a uniform bound on all its blocks."
+    },
+    "dependencies": "The frozen Lean text uses Mathlib for finite types, sums, real arithmetic and relation closure. It defines the cover, block, realizer and relative dimension bound predicates directly.",
+    "domains": "Natural n enumerates finite cardinalities, and arbitrary partial orders on Fin n cover all finite posets up to relabeling. The threshold and its image are real.",
+    "nonvacuity": "A singleton and every nonempty chain are connected and admit a one-extension witness. A diamond poset has a two-connected block, so the premise also tests nontrivial block bounds.",
+    "preparer": "site-publication-4a15ac98ead10c50a0728a05f980499de5b3c1bd",
+    "reviewer": "site-review-ymc0YQmvZFnpmuae2CyzJHLluXI8zIrUBrEcB4GSMPM",
+    "source_sha256": "9a371f5c835cc3b71a05f96f7040dacf79d830c2fe1978011557ab423b8dc649",
+    "target_digest": "a5ad2890cbafb85577bb56e69b0aeb341372f9226b0144ed22548b73c2358b63"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dominik Dürrschnabel",
+      "Jędrzej Hodor",
+      "Piotr Micek",
+      "Gerd Stumme",
+      "William T. Trotter"
+    ],
+    "locator": "§4, Question 4 and the immediately preceding paragraph defining blocks, p. 9 (PDF p. 9).",
+    "path": "README.md",
+    "prior_credit": "Dürrschnabel, Hodor, Micek, Stumme, and Trotter posed Question 4. The cited TrureTuring archive gives two written constructions with block relative dimension below any fixed $d>2$ and arbitrarily large relative dimension of the whole connected poset. It also records a uniform bound of $8$ at $d=2$. Its Lean checks cover ingredients of the constructions.",
+    "revision": "4a15ac98ead10c50a0728a05f980499de5b3c1bd",
+    "sha256": "9a371f5c835cc3b71a05f96f7040dacf79d830c2fe1978011557ab423b8dc649"
+  },
+  "source_digest": "9a371f5c835cc3b71a05f96f7040dacf79d830c2fe1978011557ab423b8dc649",
+  "sources": {
+    "README.md": {
+      "sha256": "9a371f5c835cc3b71a05f96f7040dacf79d830c2fe1978011557ab423b8dc649"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- A partial order is respected when its comparisons agree with these ranks. -/\nstructure RelativeDimensionBlocks.PartialExtension (α : Type) where\n  domain : Finset α\n  rank : {x : α // x ∈ domain} ≃ Fin domain.card\n\n/-- Each pair is covered, and each ordered incomparable pair has a reversal. -/\ndef RelativeDimensionBlocks.IsLocalRealizer {α : Type} [PartialOrder α]\n    (vertices : Finset α) {t : ℕ}\n    (orders : Fin t → RelativeDimensionBlocks.PartialExtension α) : Prop :=\n  (∀ i : Fin t, (orders i).domain ⊆ vertices) ∧\n  (∀ (i : Fin t) (x y : {x : α // x ∈ (orders i).domain}),\n    x.1 ≤ y.1 → (orders i).rank x ≤ (orders i).rank y) ∧\n  (∀ x ∈ vertices, ∀ y ∈ vertices,\n    ∃ i : Fin t, x ∈ (orders i).domain ∧ y ∈ (orders i).domain) ∧\n  (∀ x ∈ vertices, ∀ y ∈ vertices, ¬ x ≤ y → ¬ y ≤ x →\n    ∃ (i : Fin t) (hx : x ∈ (orders i).domain) (hy : y ∈ (orders i).domain),\n      (orders i).rank ⟨y, hy⟩ < (orders i).rank ⟨x, hx⟩)\n\n/-- Repetitions can be removed without increasing the total occurrence cost. -/\ndef RelativeDimensionBlocks.AtMost {α : Type} [PartialOrder α]\n    (vertices : Finset α) (bound : ℝ) : Prop :=\n  ∃ (t : ℕ) (orders : Fin t → RelativeDimensionBlocks.PartialExtension α),\n    RelativeDimensionBlocks.IsLocalRealizer vertices orders ∧\n    (∑ i : Fin t, ((orders i).domain.card : ℝ)) / (vertices.card : ℝ) ≤ bound\n\ndef RelativeDimensionBlocks.IsCover {α : Type} [PartialOrder α] (x y : α) : Prop :=\n  x < y ∧ ¬ ∃ z : α, x < z ∧ z < y\n\n/-- Paths use covers of the ambient poset and stay in the given vertex set. -/\ndef RelativeDimensionBlocks.IsConnectedOn {α : Type} [PartialOrder α]\n    (vertices : Finset α) : Prop :=\n  vertices.Nonempty ∧\n  ∀ x ∈ vertices, ∀ y ∈ vertices,\n    Relation.ReflTransGen\n      (fun a b : α => a ∈ vertices ∧ b ∈ vertices ∧\n        (RelativeDimensionBlocks.IsCover a b ∨ RelativeDimensionBlocks.IsCover b a)) x y\n\ndef RelativeDimensionBlocks.IsTwoConnected {α : Type} [PartialOrder α] [DecidableEq α]\n    (vertices : Finset α) : Prop :=\n  3 ≤ vertices.card ∧\n    RelativeDimensionBlocks.IsConnectedOn vertices ∧\n    ∀ x ∈ vertices, RelativeDimensionBlocks.IsConnectedOn (vertices.erase x)\n\ndef RelativeDimensionBlocks.IsBlock {α : Type} [PartialOrder α] [DecidableEq α]\n    (vertices : Finset α) : Prop :=\n  RelativeDimensionBlocks.IsTwoConnected vertices ∧\n    ∀ larger : Finset α, vertices ⊆ larger →\n      RelativeDimensionBlocks.IsTwoConnected larger → larger = vertices\n\n/-- The positive assertion in Question 4 of Relative Dimension of Posets. -/\ndef wishpool_target_prop : Prop :=\n  ∃ f : ℝ → ℝ, ∀ (d : ℝ) (n : ℕ) (P : PartialOrder (Fin n)),\n    letI : PartialOrder (Fin n) := P\n    let allVertices : Finset (Fin n) := Finset.univ\n    RelativeDimensionBlocks.IsConnectedOn allVertices →\n    (∀ B : Finset (Fin n), RelativeDimensionBlocks.IsBlock B →\n      RelativeDimensionBlocks.AtMost B d) →\n    RelativeDimensionBlocks.AtMost allVertices (f d)\n",
+    "state": "preparing",
+    "target_digest": "a5ad2890cbafb85577bb56e69b0aeb341372f9226b0144ed22548b73c2358b63"
+  },
+  "target_id": "proposition"
+}
