@@ -24,6 +24,30 @@
           "value": "块的普通维数能控制整个偏序集的普通维数。本题问，当代价改用局部实现族中顶点的平均出现次数时，是否仍有这样的统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The connectedness guard excludes the empty poset, whose relative frequency is zero. Singletons are connected. Additional bridge and singleton blocks under the alternate convention have dimension one, which is handled by max(d, 1).",
+        "correspondence": {
+          "conclusion": "The relative dimension of the whole poset is at most f(d) for one real-valued function f chosen before all posets and bounds.",
+          "correspondence": "Rank bijections express partial linear extensions, joint membership covers every pair and ordered reversals express both incomparable orientations. Enumerating a minimum-cost realizer or deduplicating a witness equates AtMost with the relative dimension bound.",
+          "definitions": "Sections 1.1, 1.3 and 1.4 give the induced order, local realizer and relative frequency. Section 4 defines blocks from maximal two-connected subsets of the ambient cover graph.",
+          "hypotheses": "A finite poset is arbitrary on Fin n. Its cover graph is connected, and every block has relative dimension at most the single real parameter d.",
+          "reviewer": "site-review-ymc0YQmvZFnpmuae2CyzJHLluXI8zIrUBrEcB4GSMPM",
+          "scope": "The target is the positive assertion in Question 4. The other four numbered questions concern different families or dimension parameters. The archive's bound at d equal to two is a separate result.",
+          "source_statement": "Question 4 in Section 4 of arXiv:2609.05166v1 asks for a function bounding the relative dimension of each connected finite poset from a uniform bound on all its blocks."
+        },
+        "dependencies": "The frozen Lean text uses Mathlib for finite types, sums, real arithmetic and relation closure. It defines the cover, block, realizer and relative dimension bound predicates directly.",
+        "domains": "Natural n enumerates finite cardinalities, and arbitrary partial orders on Fin n cover all finite posets up to relabeling. The threshold and its image are real.",
+        "evidence": {
+          "audit_sha256": "768c02ccf373b5171c4cc88a123d2f5947baac01118324687f1c878d76accbce",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31dccae27187328bcb2c3b4d720a20d3ae74873fba004b5b651578ff348d3d3d"
+        },
+        "nonvacuity": "A singleton and every nonempty chain are connected and admit a one-extension witness. A diamond poset has a two-connected block, so the premise also tests nontrivial block bounds.",
+        "preparer": "site-publication-4a15ac98ead10c50a0728a05f980499de5b3c1bd",
+        "reviewer": "site-review-ymc0YQmvZFnpmuae2CyzJHLluXI8zIrUBrEcB4GSMPM",
+        "source_sha256": "9a371f5c835cc3b71a05f96f7040dacf79d830c2fe1978011557ab423b8dc649",
+        "target_digest": "a5ad2890cbafb85577bb56e69b0aeb341372f9226b0144ed22548b73c2358b63"
+      },
       "source": {
         "authors": [
           "Dominik Dürrschnabel",
@@ -38,7 +62,7 @@
         "revision": "4a15ac98ead10c50a0728a05f980499de5b3c1bd",
         "sha256": "9a371f5c835cc3b71a05f96f7040dacf79d830c2fe1978011557ab423b8dc649"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a5ad2890cbafb85577bb56e69b0aeb341372f9226b0144ed22548b73c2358b63"
     }
   }
